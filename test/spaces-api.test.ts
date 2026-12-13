@@ -350,7 +350,7 @@ describe('Spaces', () => {
       })
 
       // Alice's app rebuilds a handle from the capability and reads the space.
-      const handle = aliceDelegatedApp.pws.fromCapability(zcap)
+      const handle = await aliceDelegatedApp.pws.fromCapability(zcap)
       assert.ok(handle instanceof Space)
       assert.deepStrictEqual(withoutStamp(await handle.describe()), {
         id: alice.space1.id,

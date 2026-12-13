@@ -33,8 +33,8 @@ importers:
         specifier: ^7.5.2
         version: 7.5.2
       '@interop/did-method-webvh':
-        specifier: ^5.22.0
-        version: 5.22.0(@interop/data-integrity-core@8.12.0)
+        specifier: ^5.22.1
+        version: 5.22.1(@interop/data-integrity-core@8.12.0)
       '@interop/ed25519-signature':
         specifier: ^7.2.5
         version: 7.2.5(@interop/jsonld-signatures@11.9.0)
@@ -130,8 +130,8 @@ importers:
         specifier: ^0.112.0
         version: 0.112.0(@interop/jsonld-signatures@11.9.0)
       '@interop/pws-conformance-suite':
-        specifier: ^0.40.0
-        version: 0.40.0(@interop/pws-client@0.112.0(@interop/jsonld-signatures@11.9.0))(react-native@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(react@19.3.1)(supports-color@8.1.1))
+        specifier: ^0.40.1
+        version: 0.40.1(@interop/pws-client@0.112.0(@interop/jsonld-signatures@11.9.0))(react-native@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(react@19.3.1)(supports-color@8.1.1))
       '@interop/webkms-client':
         specifier: ^15.0.3
         version: 15.0.3
@@ -613,6 +613,12 @@ packages:
     peerDependencies:
       '@interop/data-integrity-core': ^8.10.0
 
+  '@interop/did-method-webvh@5.22.1':
+    resolution: {integrity: sha512-mWNwG2uZa2xeIGbSrC6XLDA0jtfcaIn55jOLcGM4olUjr0BhR4N7qMiFOIsFvkpW9En1IL1Qc/nPrSp2N+1RHQ==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      '@interop/data-integrity-core': ^8.10.0
+
   '@interop/did-web-resolver@6.5.0':
     resolution: {integrity: sha512-rK7Y4XBabua8/FeNOos1/mX6nkKLsR95iLPzTldbKoqqXgYj/3xZqy09qbFiX2T1JzcZTb3pm3991+g4xxGjhQ==}
     engines: {node: '>=24.0'}
@@ -710,8 +716,8 @@ packages:
     resolution: {integrity: sha512-m8SZT7XoQa4AOIUCQHPdcVchPyQiFqSItrU/7xCRw0mmCKa8UJXnZAA15vI4/9fk+10bmkaovzS8p+kS+8TyyQ==}
     engines: {node: '>=24.0'}
 
-  '@interop/pws-conformance-suite@0.40.0':
-    resolution: {integrity: sha512-wKvsnuJ+M8Z3ItVbiSZdlnEM/gHT+ycfwZJnHSmavWD8FAi3oiKrMbNO8ptlvv5j75UIuyRR/8SQHp2cQQXuaQ==}
+  '@interop/pws-conformance-suite@0.40.1':
+    resolution: {integrity: sha512-DrBO8UGWgVNxxktQx2lJjXq7U7Si2/3bfY6x74C6JqZ9lUFAdbuO5IOU+IX0HlYg/s00/0X/zLGldyHMdkKjVQ==}
     engines: {node: '>=24.0'}
     hasBin: true
     peerDependencies:
@@ -3407,7 +3413,7 @@ snapshots:
       '@interop/data-integrity-proof': 3.4.8
       '@interop/did-io': 4.3.0(@interop/data-integrity-core@8.12.0)
       '@interop/did-method-key': 7.5.2
-      '@interop/did-method-webvh': 5.22.0(@interop/data-integrity-core@8.12.0)
+      '@interop/did-method-webvh': 5.22.1(@interop/data-integrity-core@8.12.0)
       '@interop/did-web-resolver': 6.5.0
       '@interop/ecdsa-multikey': 2.4.2
       '@interop/ecdsa-signature': 2.0.10(@interop/jsonld-signatures@11.9.0)
@@ -3448,6 +3454,14 @@ snapshots:
       - react-native-get-random-values
 
   '@interop/did-method-webvh@5.22.0(@interop/data-integrity-core@8.12.0)':
+    dependencies:
+      '@interop/data-integrity-core': 8.12.0
+      '@noble/curves': 2.4.0
+      '@noble/hashes': 2.4.0
+      '@scure/base': 2.4.0
+      json-canonicalize: 3.0.0
+
+  '@interop/did-method-webvh@5.22.1(@interop/data-integrity-core@8.12.0)':
     dependencies:
       '@interop/data-integrity-core': 8.12.0
       '@noble/curves': 2.4.0
@@ -3609,7 +3623,7 @@ snapshots:
     dependencies:
       '@interop/capability-agent': 0.2.2
       '@interop/data-integrity-core': 8.12.0
-      '@interop/did-method-webvh': 5.22.0(@interop/data-integrity-core@8.12.0)
+      '@interop/did-method-webvh': 5.22.1(@interop/data-integrity-core@8.12.0)
       '@interop/ed25519-signature': 7.2.5(@interop/jsonld-signatures@11.9.0)
       '@interop/edv-client': 17.9.5
       '@interop/ezcap': 7.9.0
@@ -3627,7 +3641,7 @@ snapshots:
       - expo-crypto
       - react-native-get-random-values
 
-  '@interop/pws-conformance-suite@0.40.0(@interop/pws-client@0.112.0(@interop/jsonld-signatures@11.9.0))(react-native@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(react@19.3.1)(supports-color@8.1.1))':
+  '@interop/pws-conformance-suite@0.40.1(@interop/pws-client@0.112.0(@interop/jsonld-signatures@11.9.0))(react-native@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(react@19.3.1)(supports-color@8.1.1))':
     dependencies:
       '@digitalcredentials/bnid': 5.0.0(react-native@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(react@19.3.1)(supports-color@8.1.1))
       '@interop/data-integrity-core': 8.12.0
@@ -3722,7 +3736,7 @@ snapshots:
       '@interop/data-integrity-proof': 3.4.8
       '@interop/did-io': 4.3.0(@interop/data-integrity-core@8.12.0)
       '@interop/did-method-key': 7.5.2
-      '@interop/did-method-webvh': 5.22.0(@interop/data-integrity-core@8.12.0)
+      '@interop/did-method-webvh': 5.22.1(@interop/data-integrity-core@8.12.0)
       '@interop/did-web-resolver': 6.5.0
       '@interop/ecdsa-multikey': 2.4.2
       '@interop/ecdsa-signature': 2.0.10(@interop/jsonld-signatures@11.9.0)
@@ -3742,21 +3756,21 @@ snapshots:
 
   '@interop/vh-resource-log@0.10.1(@interop/data-integrity-core@8.12.0)':
     dependencies:
-      '@interop/did-method-webvh': 5.22.0(@interop/data-integrity-core@8.12.0)
+      '@interop/did-method-webvh': 5.22.1(@interop/data-integrity-core@8.12.0)
       '@interop/storage-core': 0.43.0
     transitivePeerDependencies:
       - '@interop/data-integrity-core'
 
   '@interop/vh-resource-log@0.11.0(@interop/data-integrity-core@8.12.0)(@interop/storage-core@0.44.0)':
     dependencies:
-      '@interop/did-method-webvh': 5.22.0(@interop/data-integrity-core@8.12.0)
+      '@interop/did-method-webvh': 5.22.1(@interop/data-integrity-core@8.12.0)
       '@interop/storage-core': 0.44.0
     transitivePeerDependencies:
       - '@interop/data-integrity-core'
 
   '@interop/vh-resource-log@0.11.0(@interop/data-integrity-core@8.12.0)(@interop/storage-core@0.48.0)':
     dependencies:
-      '@interop/did-method-webvh': 5.22.0(@interop/data-integrity-core@8.12.0)
+      '@interop/did-method-webvh': 5.22.1(@interop/data-integrity-core@8.12.0)
       '@interop/storage-core': 0.48.0
     transitivePeerDependencies:
       - '@interop/data-integrity-core'
@@ -3766,7 +3780,7 @@ snapshots:
       '@interop/capability-agent': 0.2.2
       '@interop/data-integrity-core': 8.12.0
       '@interop/data-integrity-proof': 3.4.8
-      '@interop/did-method-webvh': 5.22.0(@interop/data-integrity-core@8.12.0)
+      '@interop/did-method-webvh': 5.22.1(@interop/data-integrity-core@8.12.0)
       '@interop/ed25519-signature': 7.2.5(@interop/jsonld-signatures@11.9.0)
       '@interop/ed25519-verification-key': 8.2.2
       '@interop/ezcap': 7.9.0

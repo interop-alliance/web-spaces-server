@@ -86,7 +86,7 @@ describe('Space-rooted session capabilities', () => {
 
   describe('space-scoped read capability', () => {
     it('reads the Space Metadata object underneath the capability target', async () => {
-      const handle = aliceDelegatedApp.pws.fromCapability(spaceReadCap)
+      const handle = await aliceDelegatedApp.pws.fromCapability(spaceReadCap)
       assert.ok(handle instanceof Space)
       const description = await handle.describe()
       assert.equal(description?.id, spaceId)
@@ -138,7 +138,8 @@ describe('Space-rooted session capabilities', () => {
 
   describe('collection-scoped write capability (rooted at the Space)', () => {
     it('writes and reads back a resource in the Collection', async () => {
-      const handle = aliceDelegatedApp.pws.fromCapability(collectionWriteCap)
+      const handle =
+        await aliceDelegatedApp.pws.fromCapability(collectionWriteCap)
       assert.ok(handle instanceof Collection)
       const { etag } = await handle.put('doc-2', { from: 'session' })
       assert.ok(etag)
@@ -146,7 +147,8 @@ describe('Space-rooted session capabilities', () => {
     })
 
     it('writes resource metadata (/meta)', async () => {
-      const handle = aliceDelegatedApp.pws.fromCapability(collectionWriteCap)
+      const handle =
+        await aliceDelegatedApp.pws.fromCapability(collectionWriteCap)
       const { etag } = await handle
         .resource('doc-2')
         .setMeta({ custom: { synced: true } })
@@ -167,7 +169,8 @@ describe('Space-rooted session capabilities', () => {
     })
 
     it('deletes a resource in the Collection', async () => {
-      const handle = aliceDelegatedApp.pws.fromCapability(collectionWriteCap)
+      const handle =
+        await aliceDelegatedApp.pws.fromCapability(collectionWriteCap)
       await handle.resource('doc-2').delete()
       assert.equal(await handle.get('doc-2'), null)
     })
