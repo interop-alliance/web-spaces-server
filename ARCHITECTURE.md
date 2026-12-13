@@ -162,10 +162,11 @@ start.ts > server.ts > routes.ts > requests/*Request.ts > storage.ts > backends/
   wallet profile entry claims that the core and Encrypted Collections entries
   carry every token a wallet needs, `encryption` among them. The core entry
   carries `originId` and `serverDid`; the `instance` member carries
-  `exportSigningMethod`. The zCap authorization profile entry carries
-  `features: ['did-url-targets']`, the claim that a capability may name a DID
-  URL as its target, and `zcapCaveats: ['OwnResourcesOnly']`, the caveat types
-  it enforces. The replication entry carries `url`. A root-level `onSend` hook
+  `exportSigningMethod`. The zCap authorization profile is listed at two
+  versions, `0.2` and `0.1`. Both entries carry `features: ['did-url-targets']`,
+  the claim that a capability may name a DID URL as its target. Only the `0.2`
+  entry carries `zcapCaveats: ['OwnResourcesOnly']`, the caveat types the server
+  enforces. The replication entry carries `url`. A root-level `onSend` hook
   appends `Link: <.../service>; rel="service"` to every response. See
   [docs/service-description.md](docs/service-description.md).
 - **`src/lib/serverIdentity.ts`**, **`src/lib/provenanceStatement.ts`**,
@@ -599,10 +600,10 @@ rules in [docs/client-annex-clause.md](docs/client-annex-clause.md).
 
 **Caveats:** a capability may carry a `caveat` member, an object or an array of
 objects with a `type`. The server understands one type, `OwnResourcesOnly`, and
-lists it as `zcapCaveats` on the authorization profile entry. A chain with any
-other caveat type is refused on every route family, `/kms` included. A chain
-carrying `OwnResourcesOnly` is served only by a route that names a rule for it
-(`lib/ownResourcesOnly.ts`). Under the caveat the capability reaches the
+lists it as `zcapCaveats` on the authorization profile's `0.2` entry. A chain
+with any other caveat type is refused on every route family, `/kms` included. A
+chain carrying `OwnResourcesOnly` is served only by a route that names a rule
+for it (`lib/ownResourcesOnly.ts`). Under the caveat the capability reaches the
 Resources whose `createdBy` lists the controller of the capability that carries
 it. A write is decided by the backend inside its critical section. A read is
 decided by the handler, from the record it serves. A backend lists the caveat

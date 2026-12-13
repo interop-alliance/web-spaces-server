@@ -5,7 +5,9 @@
  * entries: the core specification, whose entry also carries the store's origin
  * id (`lib/originId.ts`) and the server's own DID; the zCap authorization
  * profile, whose entry carries the signature algorithms and delegation
- * cryptosuites this server verifies; the Encrypted Collections profile, whose
+ * cryptosuites this server verifies, and which is listed at two versions,
+ * `0.2` and `0.1`, where only the `0.2` entry carries `zcapCaveats`; the
+ * Encrypted Collections profile, whose
  * entry claims the chunk endpoints and names the two optional affordances of
  * that profile this server serves; the client annex profile, whose entry
  * claims the client-annex delegation clause and carries `version` alone; the
@@ -44,6 +46,7 @@ import {
 } from '@interop/storage-core'
 
 import {
+  AUTHZ_PROFILE_EARLIER_VERSIONS,
   AUTHZ_PROFILE_URL,
   AUTHZ_PROFILE_VERSION,
   CLIENT_ANNEX_VERSION,
@@ -231,6 +234,14 @@ function buildServiceDescription({
   discloseVersion: boolean
   identity?: { exportSigningMethod?: string; serverDid?: string }
 }): ServiceDescription {
+  // The members every listed version of the authorization profile carries.
+  // The `url` is shared, since the profile has one unversioned location.
+  const authzProfileMembers = {
+    url: AUTHZ_PROFILE_URL,
+    signatureAlgorithms: INVOCATION_SIGNATURE_ALGORITHMS,
+    zcapCryptosuites: delegationProofCryptosuites(),
+    features: [...AUTHZ_PROFILE_FEATURES]
+  }
   return {
     url: serviceDescriptionUrl(serverUrl),
     specs: {
@@ -251,15 +262,21 @@ function buildServiceDescription({
       [AUTHZ_PROFILE_SPEC_ID]: [
         {
           version: AUTHZ_PROFILE_VERSION,
-          url: AUTHZ_PROFILE_URL,
-          signatureAlgorithms: INVOCATION_SIGNATURE_ALGORITHMS,
-          zcapCryptosuites: delegationProofCryptosuites(),
-          features: [...AUTHZ_PROFILE_FEATURES],
+          ...authzProfileMembers,
           // The member's presence claims that a chain carrying a caveat type
           // the server does not understand is refused. Each value is a
           // caveat type the server enforces.
           zcapCaveats: [...SUPPORTED_CAVEAT_TYPES]
-        } satisfies AuthzProfileVersionEntry
+        } satisfies AuthzProfileVersionEntry,
+        // An earlier version's entry carries no `zcapCaveats`, a member
+        // that version does not define.
+        ...AUTHZ_PROFILE_EARLIER_VERSIONS.map(
+          version =>
+            ({
+              version,
+              ...authzProfileMembers
+            }) satisfies AuthzProfileVersionEntry
+        )
       ],
       [ENCRYPTED_COLLECTIONS_SPEC_ID]: [
         {

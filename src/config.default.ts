@@ -381,8 +381,19 @@ export const SPEC_VERSION = '0.5'
 export const AUTHZ_PROFILE_VERSION = '0.2'
 
 /**
- * The rendered location of the zCap authorization profile at the version above,
- * the `url` of its service description entry.
+ * The earlier zCap authorization profile versions this server still speaks,
+ * newest first. Each is listed in the service description after the current
+ * version, so a client that speaks only an earlier version still finds an
+ * entry. A version stays listed only while the server accepts every request a
+ * client of that version sends.
+ */
+export const AUTHZ_PROFILE_EARLIER_VERSIONS = ['0.1']
+
+/**
+ * The rendered location of the zCap authorization profile, the `url` of every
+ * service description entry listed for it. The profile is published at one
+ * unversioned location, which serves its latest text, so the entry of an
+ * earlier version carries the same `url` as the current one.
  */
 export const AUTHZ_PROFILE_URL =
   'https://w3c-ccg.github.io/portable-web-spaces-spec/authz-profile/'

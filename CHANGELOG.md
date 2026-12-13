@@ -1,5 +1,13 @@
 # History
 
+## 0.48.1 - TBD
+
+### Fixed
+
+- The service description lists the zCap authorization profile at `0.1` as well
+  as `0.2`. Version 0.48.0 listed `0.2` alone, so a client that speaks only
+  `0.1` refused the server at discovery.
+
 ## 0.48.0 - 2026-11-24
 
 ### Added

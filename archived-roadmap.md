@@ -7958,3 +7958,110 @@ The first acceptance box first asked for a default `pnpm test-node` run. It was
 reworded on 2026-11-24: the filesystem backend supports neither flag, and the
 races are only meaningful against real Postgres transactions, so a local run
 without the database relies on the warning instead.
+
+### WSS-265: [M] (*) Capability caveats and the `OwnResourcesOnly` caveat
+
+- status: done
+- done: 2026-11-24
+- priority: medium
+- backend: *
+- labels: zcap, caveat, authorization, wire-contract, spec
+- discovered-from: GitHub issue 40 and its design discussion (2026-11-15)
+- touches:
+  - web-spaces-server (this repo): `src/zcap.ts` and a new chain inspector
+    beside `src/lib/revocations.ts`, `src/lib/containerRule.ts` and
+    `src/lib/clientAnnexClause.ts`, the Resource write and delete paths of both
+    backends, `src/serviceDescription.ts`, ARCHITECTURE.md's ZCap Structure,
+    docs/request-pipeline.md. Shipped in 0.48.0.
+  - `@interop/zcap`: refuse a chain that carries a caveat type the verifier was
+    not told it understands, and hand the verified caveats to the caller
+    (proposed upstream as <https://github.com/digitalbazaar/zcap/issues/93>; the
+    fork has issues disabled, so nothing is filed there). Shipped in 12.0.0.
+  - `@interop/http-signature-zcap-verify`: pass the understood caveat types
+    through. Shipped in 13.0.0.
+  - `@interop/storage-core`: the `zcapCaveats` member of the authorization
+    profile entry type. The write and delete options that carry the condition to
+    a backend are this repo's, on `StorageBackend`. Shipped in 0.48.0.
+  - portable-web-spaces-spec: a caveats section in the zCap authorization
+    profile, with the must-understand rule and the `OwnResourcesOnly`
+    definition. Filed as WASS-138.
+  - pws-client: mint a grant that carries the caveat, and read the advertised
+    caveat types before doing so. Filed as WCL-188.
+  - pws-conformance-suite: cases for the caveat and for an unknown caveat type.
+    Filed as PWSCS-42.
+- acceptance:
+  - [x] Wire decisions recorded in `decisions/` and approved. Settled in the
+        discussion are the `caveat` member of the zcap v1 context holding typed
+        objects, and the type name `OwnResourcesOnly`. Settled (2026-11-20) are
+        the service description member, a `zcapCaveats` array on the
+        authorization profile entry beside `zcapCryptosuites`, and the proof
+        suite rule. The member's presence claims the must-understand rule, and
+        each value is a caveat `type` the server enforces. A capability that
+        carries a caveat must be signed with `eddsa-jcs-2022`, and the other
+        links of its chain may use either suite. Recorded as decision 0008
+        (capability caveats and the `OwnResourcesOnly` caveat), accepted
+        2026-11-24.
+  - [x] A chain with a caveat `type` the server does not understand is refused
+        on every route family, the `/kms` routes included, as the masked
+        `not-found`
+  - [x] Under a chain carrying `OwnResourcesOnly`, a request at the URL of an
+        existing Resource, a `GET` and a `HEAD` included, succeeds only when the
+        controller of the capability that carries the caveat appears in the
+        Resource's `createdBy`
+  - [x] A write or a delete is decided inside the write's critical section on
+        both backends
+  - [x] A Collection listing under the chain lists only the Resources whose
+        `createdBy` holds that controller, and its `totalItems` counts only
+        those, on both backends
+  - [x] The same check decides a request at the Resource's `meta` URL and at a
+        chunk URL beneath it
+  - [x] A `GET` or `HEAD` that describes a container is unaffected by the
+        caveat. That covers the Collection Metadata and its governing history
+        log, the Space Metadata, the Space listing, the `linkset` of either, the
+        Collection's `backend` and the Space's `backends` listing.
+  - [x] A revocation submission is unaffected
+  - [x] A request at a `policy` URL under the chain is refused at every level,
+        for every method
+  - [x] Every other request under the chain is refused, a route decision 0008
+        does not name included. That covers a query, the `changes` feed, the
+        quota reports, the replicas routes, Export and Import Space, and every
+        unsafe method at a container, Create Collection among them.
+  - [x] A caveat on any link of the chain binds the invocation. When two links
+        carry it, both must hold.
+  - [x] A `POST` or a `PUT` that creates a Resource is unaffected, and so are a
+        root invocation and a chain with no caveat
+  - [x] A Resource with no `createdBy` is refused to a chain carrying the caveat
+  - [x] A second app the same user delegated to, and a later visit of the same
+        app under a new key, can read, edit and delete what the first created
+  - [x] Another guest holding the same kind of grant cannot, and a guest cannot
+        read or edit a Resource created by a party above the caveat's link
+  - [x] The service description lists the caveat types the server understands
+  - [x] The authorization profile entry lists the profile version that defines
+        caveats, which is a new version of the profile (settled 2026-11-20)
+
+The use case is a shared Collection, such as comments. A guest may add to it and
+may edit or delete only what that guest added. Today a `PUT` grant on the
+Collection overwrites anyone's Resource, and a `DELETE` grant removes anyone's.
+
+A caveat restricts the capability that carries it. It keeps the action
+vocabulary equal to the HTTP verbs, and it leaves access-control policies as a
+mechanism that only broadens access. A moderator holds a grant without the
+caveat.
+
+The caveat covers reads too (settled 2026-11-20). A guest who reads every
+comment holds a second grant that allows `GET` and carries no caveat, or the
+Collection has a public-read policy.
+
+The caveat's principal is the controller of the capability that carries it.
+Every capability delegated beneath that one acts as the same principal, which is
+why the check reads the chain recorded at creation (WSS-264) and not the signing
+key.
+
+The must-understand rule belongs in `@interop/zcap`, since any caveat needs it.
+A verifier released before the rule ignores the member, so the service
+description entry is how a client learns a server enforces it.
+
+`OwnResourcesOnly` cannot be evaluated by the verifier, because the answer is in
+the stored record. The verifier hands the verified caveat to the handler, and
+the backend decides it as it decides `If-Match`. The spec text should name both
+kinds of caveat.

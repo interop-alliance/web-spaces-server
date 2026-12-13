@@ -102,6 +102,15 @@ describe('Service description API', () => {
               zcapCryptosuites: ['eddsa-jcs-2022'],
               features: ['did-url-targets'],
               zcapCaveats: ['OwnResourcesOnly']
+            },
+            {
+              version: '0.1',
+              url:
+                'https://w3c-ccg.github.io/portable-web-spaces-spec/' +
+                'authz-profile/',
+              signatureAlgorithms: ['EdDSA'],
+              zcapCryptosuites: ['eddsa-jcs-2022'],
+              features: ['did-url-targets']
             }
           ],
           'https://w3id.org/pws/encrypted-collections': [
@@ -142,11 +151,17 @@ describe('Service description API', () => {
         specs: Record<string, Record<string, unknown>[]>
       }
       const core = specs['https://w3id.org/pws']![0]!
-      const profile = specs['https://w3id.org/pws/authz-profile']![0]!
-      expect(profile.signatureAlgorithms).toEqual(['EdDSA'])
-      expect(profile.zcapCryptosuites).toEqual(['eddsa-jcs-2022'])
-      expect(profile.features).toEqual(['did-url-targets'])
+      const profiles = specs['https://w3id.org/pws/authz-profile']!
+      const profile = profiles.find(entry => entry.version === '0.2')!
+      const earlier = profiles.find(entry => entry.version === '0.1')!
+      for (const entry of [profile, earlier]) {
+        expect(entry.signatureAlgorithms).toEqual(['EdDSA'])
+        expect(entry.zcapCryptosuites).toEqual(['eddsa-jcs-2022'])
+        expect(entry.features).toEqual(['did-url-targets'])
+      }
       expect(profile.zcapCaveats).toEqual(['OwnResourcesOnly'])
+      // Version 0.1 does not define the member, so its entry leaves it out.
+      expect(earlier).not.toHaveProperty('zcapCaveats')
       expect(core.features).not.toContain('did-url-targets')
       expect(core).not.toHaveProperty('signatureAlgorithms')
       expect(core).not.toHaveProperty('zcapCryptosuites')

@@ -2325,8 +2325,10 @@ describe('OwnResourcesOnly caveat', () => {
     const { specs } = (await response.json()) as {
       specs: Record<string, Array<Record<string, unknown>>>
     }
-    const [profile] = specs['https://w3id.org/pws/authz-profile']!
-    assert.equal(profile!.version, '0.2')
+    const profile = specs['https://w3id.org/pws/authz-profile']!.find(
+      entry => entry.version === '0.2'
+    )
+    assert.ok(profile)
     assert.deepStrictEqual(profile!.zcapCaveats, ['OwnResourcesOnly'])
   })
 })
