@@ -648,4 +648,4 @@ This is an experimental research server.
 
 ## License
 
-[GNU AFFERO GENERAL PUBLIC LICENSE v3](LICENSE)
+[MIT License](LICENSE.md)
